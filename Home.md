@@ -1172,3 +1172,127 @@ SlideShow.toggle();
 $.fancybox.defaults.hash = false;
 ```
 
+
+
+## 9. FAQ
+
+### 1. 打开、关闭导致固定定位的元素移动
+
+在固定定位的元素的class中加入`compensate-for-scrollbar`。例子为使用Bootstrap的navbar组件：
+
+```html
+<nav class="navbar navbar-inverse navbar-fixed-top compensate-for-scrollbar">
+	<div class="container">
+		..
+	</div>
+</nav>
+```
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/xPOpZx?editors=1000)
+
+上个例子中，脚本会测量滚动条的宽度，创建`compensate-for-scrollbar`样式并将宽度值复制到该样式的`margin-right`属性。因此，如果你的元素宽度设置为`width:100%`，你应该同时使用`left`和`right`定位，例如：
+
+```css
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+```
+
+
+
+### 2. 如何自定义标题
+
+你可以使用`caption`选项，它接收一个函数，并且被组内的每个元素调用。例子为增加图片下载链接：
+
+```js
+$( '[data-fancybox="images"]' ).fancybox({
+    caption : function( instance, item ) {
+        var caption = $(this).data('caption') || '';
+
+        if ( item.type === 'image' ) {
+            caption = (caption.length ? caption + '<br />' : '') + '<a href="' + item.src + '">Download image</a>' ;
+        }
+
+        return caption;
+    }
+});
+```
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/jarYdo?editors=1010)
+
+在标题右边增加当前图片的序号和图片总数：
+
+```js
+$( '[data-fancybox="images"]' ).fancybox({
+    infobar : false,
+    caption : function( instance, item ) {
+        var caption = $(this).data('caption') || '';
+
+        return ( caption.length ? caption + '<br />' : '' ) + 'Image <span data-fancybox-index></span> of <span data-fancybox-count></span>';
+    }
+});
+```
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/EbyQMQ?editors=1010)
+
+在`caption`方法里面，`this`指向被点击的元素。例子为使用不同的标题：
+
+```js
+$( '[data-fancybox]' ).fancybox({
+	caption : function( instance, item ) {
+		return $(this).find('figcaption').html();
+	}
+});
+```
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/EbyQzE?editors=1010)
+
+
+
+### 3. 如何在tool上创建自定义按钮
+
+创建可重复使用的按钮例子：
+
+```js
+// 创建按钮模板
+$.fancybox.defaults.btnTpl.fb = '<button data-fancybox-fb class="fancybox-button fancybox-button--fb" title="Facebook">' +
+    '<svg viewBox="0 0 24 24">' +
+        '<path d="M22.676 0H1.324C.594 0 0 .593 0 1.324v21.352C0 23.408.593 24 1.324 24h11.494v-9.294h-3.13v-3.62h3.13V8.41c0-3.1 1.894-4.785 4.66-4.785 1.324 0 2.463.097 2.795.14v3.24h-1.92c-1.5 0-1.793.722-1.793 1.772v2.31h3.584l-.465 3.63h-3.12V24h6.115c.733 0 1.325-.592 1.325-1.324V1.324C24 .594 23.408 0 22.676 0"/>' +
+    '</svg>' +
+'</button>';
+
+// 使用时间代理使按钮可点击
+$('body').on('click', '[data-fancybox-fb]', function() {
+  window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(window.location.href)+"&t="+encodeURIComponent(document.title), '','left=0,top=0,width=600,height=300,menubar=no,toolbar=no,resizable=yes,scrollbars=yes');
+});
+
+// 自定义按钮
+$( '[data-fancybox="images"]' ).fancybox({
+  buttons : [
+    'fb',
+    'close'
+  ]
+});
+```
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/MOEXmJ)
+
+### 4. 如何重置缩略图栅格的位置
+
+这里没有JS选项去改变缩略图栅格的位置，但是fancyBox允许你使用CSS来改变每个块元素的位置或者尺寸（例如：内容区域，标题或者缩略图栅格）。这是你很自由的改变弹框窗口的外观和样式。
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/RjRQzm)
+
+
+
+### 5. 如何禁止touch操作
+
+当你想内容可选择或者可点击，有两个选项：
+
+- 设置`touch:false`完全禁止touch操作
+- 添加`data-selectable="true"`属性到你的html元素
+
+[在CodePen上查看例子](https://codepen.io/fancyapps/pen/OOXxLa)
