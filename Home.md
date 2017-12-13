@@ -4,23 +4,23 @@
 
 ## 1. 介绍
 
-fancyBox是一个JavaScript库，它以优雅的方式展示图片，视频和一些html内容。它包含你所期望的一切特性—支持手势，响应式和高度自定义。
+fancyBox 是一个 JavaScript 库，它以优雅的方式展示图片，视频和一些 html 内容。它包含你所期望的一切特性 —— 支持触屏，响应式和高度自定义。
 
 ### 1.1 依赖
 
-推荐jQuery 3+，但是fancyBox仍支持jQery 1.9.1+和jQuery 2+。
+推荐 jQuery 3+，但是 fancyBox 仍支持 jQery 1.9.1+ 和 jQuery 2+ 。
 
 > 注意
 >
-> 如果你在图片缩放时遇到了问题，请升级jQuery到最近版本（至少v3.2.1）。
+> 如果你在图片缩放时遇到了问题，请升级 jQuery 到最近版本（至少v3.2.1）。
 
 
 
 ### 1.2 兼容
 
-fancyBox支持触摸操作，而且支持缩放等手势操作。对移动端和PC端都十分合适。
+fancyBox 支持触屏操作，而且支持缩放等手势操作。在移动端和PC端上都十分合适。
 
-fancyBox已经在在下列浏览器测试：
+fancyBox 已经在下列浏览器中测试：
 
 - Chrome
 - firefox
@@ -34,7 +34,7 @@ fancyBox已经在在下列浏览器测试：
 
 ## 2. 配置
 
-可以通过引入`.css`和`.js`到html文档中来使用fancyBox。确保在这之前引入了jQuery库。下面是使用fancyBox的一个基本的HTML模板：
+可以在 html 文档中引入`.css`和`.js`来使用fancyBox，确保在这之前引入了 jQuery 库。下面是使用fancyBox的一个基本的HTML模板：
 
 ```js
 <!DOCTYPE html>
@@ -59,24 +59,24 @@ fancyBox已经在在下列浏览器测试：
 
 > 注意
 >
-> - 先引入jQuery
+> - 要先引入jQuery
 > - 如果页面中已经引入过jQuery，不能再次引入
-> - 不要同时引入`fancybox.js`和`fancybox.min.js`
-> - 一些方法（ajax，iframes，等）必须在一个web服务器上才可以正常运行，在浏览器打开一个本地文件是无法正常工作的
+> - 不要同时引入 `fancybox.js` 和 `fancybox.min.js`
+> - 一些方法（ajax，iframes 等）必须在一个web服务器上才可以正常运行，在浏览器打开一个本地文件是无法正常工作的
 
 
 
 ### 2.1 下载fancyBox
 
-可以在[GIthub](https://github.com/fancyapps/fancybox)下载最新的版本。
+可以在 [GIthub](https://github.com/fancyapps/fancybox) 下载最新的版本。
 
-或者直接引用cdnjs—[https://cdnjs.com/libraries/fancybox](https://cdnjs.com/libraries/fancybox)。
+或者直接引用 cdnjs —[https://cdnjs.com/libraries/fancybox](https://cdnjs.com/libraries/fancybox)。
 
 
 
 ### 2.2 包管理工具
 
-fancyBox还可以通多Bower和npm安装。
+fancyBox 还可以通多 npm 和 Bower安装。
 
 ```js
 # NPM
@@ -92,9 +92,9 @@ bower install fancybox --save
 
 
 
-### 3.1 使用data属性初始化
+### 3.1 使用 data 属性初始化
 
-最基本的用法是通过添加`data-fancybox`属性到一个超链接标签。标题可以通过`data-capiton`添加。例如：
+最基本的用法是通过添加 `data-fancybox` 属性到一个超链接标签。标题可以通过 `data-capiton` 添加。例如：
 
 ```html
 <a href="image.jpg" data-fancybox data-caption="My caption">
@@ -102,15 +102,15 @@ bower install fancybox --save
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/rYLzBR?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/rYLzBR?editors=1000)
 
-这种方式使用默认的选项，可以查看[选项](http://fancyapps.com/fancybox/3/docs/#options)进行自定义配置，或者使用`data-options`属性。
+这种方式使用默认的配置，可以查看[选项](http://fancyapps.com/fancybox/3/docs/#options)进行自定义配置，或者使用`data-options`属性。
 
 
 
-### 3.2 使用JavaScript初始化
+### 3.2 使用 JavaScript 初始化
 
-使用jQuery选择器选择一个元素，然后调用`fancybox`方法：
+使用 jQuery 选择器选择一个元素，然后调用`fancybox`方法：
 
 ```js
 <script type="text/javascript">
@@ -120,7 +120,7 @@ bower install fancybox --save
 </script>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/JOKyYo?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/JOKyYo?editors=1010)
 
 使用这种方式，只有被选中的元素才可以触发点击事件。
 
@@ -133,27 +133,27 @@ $().fancybox({
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/zPBEdz?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/zPBEdz?editors=1010)
 
 
 
-### 3.3 手动调用fancyBox
+### 3.3 手动调用 fancyBox
 
-fancyBox允许使用JavaScript随时触发，因此不必需要通过某一个元素触发。下面例子为展示一段简单点信息：
+fancyBox 允许使用 JavaScrip t以任意形式触发，因此不必需要通过某一个元素触发。下面例子为展示一段简单的信息：
 
 ```js
 $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></div>');
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/xPOLVb?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/xPOLVb?editors=1010)
 
-通过[API](http://fancyapps.com/fancybox/3/docs/#api)查看更多的信息和例子。
+通过 [API](http://fancyapps.com/fancybox/3/docs/#api) 查看更多的信息和例子。
 
 
 
 ### 3.4 分组
 
-如果你有一组元素，组内元素使用相同的`data-fancybox`值就可以组成一个相册。不同的组应该使用不同的属性值加以区分。
+如果你有一组元素，组内元素使用相同的 `data-fancybox` 值就可以组成一个相册。不同的组应该使用不同的属性值加以区分。
 
 ```html
 <a href="image_1.jpg" data-fancybox="group" data-caption="Caption #1">
@@ -165,7 +165,7 @@ $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></di
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/qVNXrZ?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/qVNXrZ?editors=1000)
 
 > 注意
 >
@@ -185,7 +185,7 @@ $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></di
 
 ### 4.1 图片
 
-建议使用fancyBox的方法是用小尺寸的图片链接到大尺寸图片：
+使用 fancyBox 的标准做法是用小尺寸的图片链接到大尺寸图片：
 
 ```html
 <a href="image.jpg" data-fancybox="images" data-caption="My caption">
@@ -193,9 +193,9 @@ $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></di
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/mqEMGX?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/mqEMGX?editors=1000)
 
-默认情况下，fancyBox会在一张图片展示前进行预加载。你可以选择立即显示图片，这样当加载完成后会渲染和显示完整尺寸的图片。不过，以下属性是必须添加的：
+默认情况下，fancyBox 会在一张图片展示前进行预加载。你可以选择立即显示图片，这样当加载完成后会马上渲染和显示完整尺寸的图片。不过，以下属性是必须添加的：
 
 - `data-width` - 图片的完整宽度
 - `data-height` - 图片的完整高度
@@ -206,9 +206,9 @@ $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></di
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/JOKywE?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/JOKywE?editors=1000)
 
-fancyBox支持`scrset`，它的作用是根据不同的可视区域显示不同尺寸的图片。你可以使用这个属性来减少移动端用户的下载时间。例如：
+fancyBox 支持 `scrset`，它的作用是根据不同的可视区域显示不同尺寸的图片。你可以使用这个属性来减少移动端用户的下载时间。例如：
 
 ```html
 <a href="medium.jpg" data-fancybox="images" data-srcset="large.jpg 1600w, medium.jpg 1200w, small.jpg 640w">
@@ -216,9 +216,9 @@ fancyBox支持`scrset`，它的作用是根据不同的可视区域显示不同�
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/gXMxJj?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/gXMxJj?editors=1000)
 
-fancyBox还支持禁止右键下载来保护图片。当然这无法阻止那些下定决心下载的用户，但是可以让大多数想要盗取你文件的用户失望。
+fancyBox 还支持禁止右键下载来保护图片。当然这无法阻止那些下定决心下载的用户，但是可以让大多数想要盗取你文件的用户打消这个念头。
 
 ```js
 $('[data-fancybox]').fancybox({
@@ -226,13 +226,13 @@ $('[data-fancybox]').fancybox({
 })
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/rYLGBe)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/rYLGBe)
 
 
 
-### 4.2 行内HTML
+### 4.2 行内 HTML
 
-对于行内元素，创建一个隐藏的元素并独特的`is`属性：
+对于行内元素，你需要创建一个隐藏的元素并添加独特的 `id` 属性：
 
 ```html
 <div style="display: none;" id="hidden-content">
@@ -241,7 +241,7 @@ $('[data-fancybox]').fancybox({
 </div>
 ```
 
-然后只需要创建一个带有`data-src`属性的超链接，该属性值匹配之前隐藏元素的id（优先使用# ）：
+然后只需要创建一个带有 `data-src` 属性的超链接，该属性值匹配之前隐藏元素的id（优先使用# ）：
 
 ```html
 <a data-fancybox data-src="#hidden-content" href="javascript:;">
@@ -249,15 +249,15 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/OOXxLa)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/OOXxLa)
 
-这段代码会产生一个关闭按钮（如果你没有通过`smallBtn: false`禁用的话），这个按钮只设置了居中。因此你可以很轻松地通过css来进行样式自定义。
+这段代码会产生一个关闭按钮（如果你没有通过 `smallBtn: false` 禁用的话），这个按钮只设置了居中。因此你可以很轻松地通过css来自定义样式。
 
 
 
 ### 4.3 Ajax
 
-想要通过Ajax加载内容，需要在超链接添加`data-type="ajax"`属性：
+想要通过 Ajax 加载内容，需要在超链接添加 `data-type="ajax"` 属性：
 
 ```html
 <a data-fancybox data-type="ajax" data-src="my_page.com/path/to/ajax/" href="javascript:;">
@@ -265,9 +265,9 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/qVNPEX?editors=1100)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/qVNPEX?editors=1100)
 
-另外，可以使用`data-filter`属性定义一个选择器，来显示响应的一部分。这个选择器需要是一个合法的jQuery选择器：
+另外，可以使用 `data-filter` 属性定义一个选择器，来显示响应的一部分。这个选择器需要是一个合法的 jQuery 选择器：
 
 ```html
 <a data-fancybox data-type="ajax" data-src="my_page.com/path/to/ajax/" data-filter="#two" href="javascript:;">
@@ -275,13 +275,13 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/QOEqwe?editors=1100)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/QOEqwe?editors=1100)
 
 
 
 ### 4.4 Iframe
 
-如果内容可以展示在页面，并且放在iframe中不会被脚本或者安全策略禁止，它就可以在fancyBox中展示：
+如果内容可以展示在页面，并且放在 iframe 中不会被脚本或者安全策略禁止，它就可以在 fancyBox 中展示：
 
 ```html
 <a data-fancybox data-type="iframe" data-src="http://codepen.io/fancyapps/full/jyEGGG/" href="javascript:;">
@@ -293,19 +293,19 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/dZXVoJ?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/dZXVoJ?editors=1000)
 
-To access and control fancyBox in parent window from inside an iframe:
+如果嵌入了 iframe，可以从父容器中访问和控制 fancyBox：
 
 ```js
-// 根据内容调整iframe的高度
+// 根据内容调整 iframe 的高度
 parent.jQuery.fancybox.getInstance().update();
 
-// 关闭当前的fancyBox实例
+// 关闭当前的 fancyBox 实例
 parent.jQuery.fancybox.getInstance().close();
 ```
 
-Iframe尺寸可以通多CSS调整：
+Iframe 尺寸可以通多 CSS 调整：
 
 ```css
 .fancybox-slide--iframe .fancybox-content {
@@ -317,7 +317,7 @@ Iframe尺寸可以通多CSS调整：
 }
 ```
 
-CSS样式可以被JS覆盖，如果需要的话：
+如果需要的话，CSS 样式可以被 JS 覆盖：
 
 ```js
 $("[data-fancybox]").fancybox({
@@ -329,9 +329,9 @@ $("[data-fancybox]").fancybox({
 });
 ```
 
-如果你没有禁止iframe的预加载（使用`preload`），那么fancyBox会尝试计算内容的尺寸，并且会根据内容的调整iframe的宽高。注意，这依赖于[同源策略](https://en.wikipedia.org/wiki/Same-origin_policy)，因此会有一些限制。
+如果你没有禁止 iframe 的预加载（使用`preload`），那么fancyBox会尝试计算内容的尺寸，并且会根据内容来调整 iframe 的宽高。注意，这依赖于[同源策略](https://en.wikipedia.org/wiki/Same-origin_policy)，因此会有一些限制。
 
-下面这个例子禁止了iframe的预加载，并且用取消按钮代替了工具栏。
+下面这个例子禁止了 iframe 的预加载，并且用取消按钮代替了工具栏。
 
 ```js
 $('[data-fancybox]').fancybox({
@@ -343,13 +343,13 @@ $('[data-fancybox]').fancybox({
 })
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/rYLGeM?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/rYLGeM?editors=1010)
 
 
 
 ## 5. 嵌入
 
-支持的网站可以展示在fancyBox中，只需要提供页面的地址即可：
+支持的网站可以展示在 fancyBox 中，只需要提供页面的地址即可：
 
 ```html
 <a data-fancybox href="https://www.youtube.com/watch?v=_sI_Ps7JSEk">
@@ -369,13 +369,13 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/zPBEBN?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/zPBEBN?editors=1000)
 
 
 
 ### 5.1 视频尺寸
 
-通过CSS调整视频的显示大小：
+通过 CSS 调整视频的显示大小：
 
 ```js
 .fancybox-slide--video .fancybox-content {
@@ -386,7 +386,7 @@ $('[data-fancybox]').fancybox({
 }
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/YEWrWL?editors=1100)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/YEWrWL?editors=1100)
 
 显然，你可以选择你喜欢的尺寸。部分未支持的画面比例，可以[参照这个方法](https://codepen.io/fancyapps/pen/NgKNRz?editors=1010)。
 
@@ -394,7 +394,7 @@ $('[data-fancybox]').fancybox({
 
 ### 5.2 视频参数
 
-通过url中的参数控制视频
+通过 url 中的参数控制视频
 
 ```html
 <a data-fancybox href="https://www.youtube.com/watch?v=_sI_Ps7JSEk&amp;autoplay=1&amp;rel=0&amp;controls=0&amp;showinfo=0">
@@ -406,9 +406,9 @@ $('[data-fancybox]').fancybox({
 </a>
 ```
 
-[在CodePen上查看例子](http://codepen.io/fancyapps/pen/ooLGzE?editors=1000)
+[在 CodePen 上查看例子](http://codepen.io/fancyapps/pen/ooLGzE?editors=1000)
 
-通过JavaScript控制视频：
+通过 JavaScript 控制视频：
 
 ```js
 $('[data-fancybox]').fancybox({
@@ -422,7 +422,7 @@ $('[data-fancybox]').fancybox({
 });
 ```
 
-[在CodePen上查看例子](http://codepen.io/fancyapps/pen/xPOXRL?editors=1010)
+[在 CodePen 上查看例子](http://codepen.io/fancyapps/pen/xPOXRL?editors=1010)
 
 
 
@@ -455,8 +455,7 @@ var defaults = {
     toolbar : true,
 
     // 控制顶部toolbar里显示的图表
-    // Buttons will be created using templates from `btnTpl` option
-    // and they will be placed into toolbar (class="fancybox-toolbar"` element)
+  	// 通过`btnTpl`选项的模板创建按钮，并被放置在toolbar(class="fancybox-toolbar"`的元素)中
     buttons : [
         'slideShow',
         'fullScreen',
@@ -491,11 +490,9 @@ var defaults = {
 
     ajax : {
 
-        // 请求ajax的配置
+        // 请求 ajax 的配置
         settings : {
-
-            // This helps to indicate that request comes from the modal
-            // Feel free to change naming
+          	// 表明请求是从模态框中发起，名字可改
             data : {
                 fancybox : true
             }
@@ -505,30 +502,29 @@ var defaults = {
 
     iframe : {
 
-        // Iframe template
+        // Iframe 模板
         tpl : '<iframe id="fancybox-frame{rnd}" name="fancybox-frame{rnd}" class="fancybox-iframe" frameborder="0" vspace="0" hspace="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen allowtransparency="true" src=""></iframe>',
 
-        // Preload iframe before displaying it
-        // This allows to calculate iframe content width and height
-        // (note: Due to "Same Origin Policy", you can't get cross domain data).
+        // 预加载
+        // 由于同源策略，不能加载跨域数据
         preload : true,
 
-        // Custom CSS styling for iframe wrapping element
-        // You can use this to set custom iframe dimensions
+      	// 自定义包裹 iframe 的元素的 CSS 样式
+      	// 这样就可以自定义 iframe 的尺寸
         css : {},
 
-        // Iframe tag attributes
+        // iframe 标签属性
         attr : {
             scrolling : 'auto'
         }
 
     },
 
-    // Default content type if cannot be detected automatically
+    // 如果内容类型不能自动检测出来，默认值为'image'
     defaultType : 'image',
 
-    // Open/close animation type
-    // Possible values:
+    // 打开/关闭动画类型
+    // 可用的值:
     //   false            - disable
     //   "zoom"           - zoom images from/to thumbnail
     //   "fade"
@@ -536,16 +532,16 @@ var defaults = {
     //
     animationEffect : "zoom",
 
-    // Duration in ms for open/close animation
+    // 打开/关闭动画使用的时间，ms
     animationDuration : 500,
 
-    // Should image change opacity while zooming
-    // If opacity is "auto", then opacity will be changed if image and thumbnail have different aspect ratios
+    // 图片缩放时是够改变透明度
+  	// 如果透明度为'auto'，那么图片和缩略图比例不一致时透明度将会发生改变
     zoomOpacity : "auto",
 
-    // Transition effect between slides
+    // 滑块动画
     //
-    // Possible values:
+    // 可用的值:
     //   false            - disable
     //   "fade'
     //   "slide'
@@ -556,16 +552,16 @@ var defaults = {
     //
     transitionEffect : "fade",
 
-    // Duration in ms for transition animation
+    // 动画持续时间，ms
     transitionDuration : 366,
 
-    // Custom CSS class for slide element
+    // 自定义的滑块的 class 值
     slideClass : '',
 
-    // Custom CSS class for layout
+    // 自定义的布局的 class 值
     baseClass : '',
 
-    // Base template for layout
+    // 布局的模板
     baseTpl	:
         '<div class="fancybox-container" role="dialog" tabindex="-1">' +
             '<div class="fancybox-bg"></div>' +
@@ -580,10 +576,10 @@ var defaults = {
             '</div>' +
         '</div>',
 
-    // Loading indicator template
+    // 加载中时的模板
     spinnerTpl : '<div class="fancybox-loading"></div>',
 
-    // Error message template
+    // 错误时的模板
     errorTpl : '<div class="fancybox-error"><p>{{ERROR}}<p></div>',
 
     btnTpl : {
@@ -606,11 +602,10 @@ var defaults = {
                     '</svg>' +
                 '</button>',
 
-        // This small close button will be appended to your html/inline/ajax content by default,
-        // if "smallBtn" option is not set to false
+      	// 如果'smallBtn'没有设置为 false，默认关闭按钮将会被放置在你的 html/inline/ajax 内容中
         smallBtn   : '<button data-fancybox-close class="fancybox-close-small" title="{{CLOSE}}"></button>',
 
-        // Arrows
+        // 箭头
         arrowLeft : '<button data-fancybox-prev class="fancybox-button fancybox-button--arrow_left" title="{{PREV}}">' +
                         '<svg viewBox="0 0 40 40">' +
                           '<path d="M10,20 L30,20 L10,20 L18,28 L10,20 L18,12 L10,20"></path>' +
@@ -624,42 +619,42 @@ var defaults = {
                     '</button>'
     },
 
-    // Container is injected into this element
+    // 模态框放置在哪个节点中
     parentEl : 'body',
 
 
-    // Focus handling
+    // 焦点处理
     // ==============
 
-    // Try to focus on the first focusable element after opening
+    // 打开后焦点在第一个支持焦点的元素上
     autoFocus : false,
 
-    // Put focus back to active element after closing
+    // 关闭后焦点回到 active 的元素上
     backFocus : true,
 
-    // Do not let user to focus on element outside modal content
+    // 不让用户焦点放在模态框外的内容中
     trapFocus : true,
 
 
-    // Module specific options
+    // 模态框配置
     // =======================
 
     fullScreen : {
         autoStart : false,
     },
 
-    // Set `touch: false` to disable dragging/swiping
+    // 设置 `touch: false` 来禁止拖拽/手指滑动
     touch : {
-        vertical : true,  // Allow to drag content vertically
+        vertical : true,  // 允许垂直方向拖拽
         momentum : true   // Continue movement after releasing mouse/touch when panning
     },
 
-    // Hash value when initializing manually,
-    // set `false` to disable hash change
+    // 手动初始化时的 hash 值,
+    // 设为 `false` 不改变 hash 
     hash : null,
 
-    // Customize or add new media types
-    // Example:
+    // 自定义或者添加媒体类型
+    // 例如:
     /*
     media : {
         youtube : {
@@ -677,21 +672,21 @@ var defaults = {
     },
 
     thumbs : {
-        autoStart   : false,                  // Display thumbnails on opening
-        hideOnClose : true,                   // Hide thumbnail grid when closing animation starts
+        autoStart   : false,                  // 打开的时候展示缩略图
+        hideOnClose : true,                   // 关闭动画开始时隐藏缩略图轮廓
         parentEl    : '.fancybox-container',  // Container is injected into this element
-        axis        : 'y'                     // Vertical (y) or horizontal (x) scrolling
+        axis        : 'y'                     // 垂直 (y) or 水平 (x) 滚动
     },
 
-    // Use mousewheel to navigate gallery
-    // If 'auto' - enabled for images only
+    // 使用鼠标滚轮来浏览相册
+    // 设为 'auto' - 只对图片启用
     wheel : 'auto',
 
-    // Callbacks
+    // 毁掉函数
     //==========
 
-    // See Documentation/API/Events for more information
-    // Example:
+    // 更多信息请查看 API
+    // 例如:
     /*
         afterShow: function( instance, current ) {
              console.info( 'Clicked element:' );
@@ -699,28 +694,28 @@ var defaults = {
         }
     */
 
-    onInit       : $.noop,  // When instance has been initialized
+    onInit       : $.noop,  // 实例初始化完成
 
-    beforeLoad   : $.noop,  // Before the content of a slide is being loaded
-    afterLoad    : $.noop,  // When the content of a slide is done loading
+    beforeLoad   : $.noop,  // 侧栏的内容正在被加载
+    afterLoad    : $.noop,  // 侧栏的内容加载完成后
 
-    beforeShow   : $.noop,  // Before open animation starts
-    afterShow    : $.noop,  // When content is done loading and animating
+    beforeShow   : $.noop,  // 打开动画开始前
+    afterShow    : $.noop,  // 内容加载完成，进行动画的时候
 
-    beforeClose  : $.noop,  // Before the instance attempts to close. Return false to cancel the close.
-    afterClose   : $.noop,  // After instance has been closed
+    beforeClose  : $.noop,  // 实例准备关闭的时候，返回 false 值取消关闭
+    afterClose   : $.noop,  // 实例关闭后
 
-    onActivate   : $.noop,  // When instance is brought to front
-    onDeactivate : $.noop,  // When other instance has been activated
+    onActivate   : $.noop,  // 实例激活的时候
+    onDeactivate : $.noop,  // 其他实例被激活的时候
 
 
-    // Interaction
+    // 交互
     // ===========
 
-    // Use options below to customize taken action when user clicks or double clicks on the fancyBox area,
-    // each option can be string or method that returns value.
+    // 使用一下选项自定义用户单击双击等事件
+    // 每个选项可以是字符串，或者有返回值的方法
     //
-    // Possible values:
+    // 可用的值:
     //   "close"           - close instance
     //   "next"            - move to next gallery item
     //   "nextOrClose"     - move to next gallery item or close if gallery has only one item
@@ -728,24 +723,24 @@ var defaults = {
     //   "zoom"            - zoom image (if loaded)
     //   false             - do nothing
 
-    // Clicked on the content
+    // 内容被点击
     clickContent : function( current, event ) {
         return current.type === 'image' ? 'zoom' : false;
     },
 
-    // Clicked on the slide
+    // 侧边栏被点击
     clickSlide : 'close',
 
-    // Clicked on the background (backdrop) element
+    // 点击模态框外的北京时
     clickOutside : 'close',
 
-    // Same as previous two, but for double click
+    // 同之前的两个一样，只是是双击的时候
     dblclickContent : false,
     dblclickSlide   : false,
     dblclickOutside : false,
 
 
-    // Custom options when mobile device is detected
+    // 移动端事件
     // =============================================
 
     mobile : {
@@ -767,7 +762,7 @@ var defaults = {
     },
 
 
-    // Internationalization
+    // 国际化
     // ============
 
     lang : 'en',
@@ -803,7 +798,7 @@ var defaults = {
 };
 ```
 
-通过传入`fancybox`方法一个对象来设置一个实例：
+通过传入 `fancybox` 方法一个对象来设置一个实例：
 
 ```js
 $("[data-fancybox]").fancybox({
@@ -813,13 +808,13 @@ $("[data-fancybox]").fancybox({
 });
 ```
 
-可以通过`$.fancybox.defaults`命名空间修改fancyBox的默认选项：
+可以通过 `$.fancybox.defaults` 命名空间修改 fancyBox 的默认选项：
 
 ```js
 $.fancybox.defaults.animationEffect = "fade";
 ```
 
-对于单独的元素可以通过`data-options`属性进行自定义。这个属性值要求JSON格式的对象：
+对于单独的元素可以通过 `data-options` 属性进行自定义。这个属性值要求JSON格式的对象：
 
 ```html
 <a data-fancybox data-options='{"caption" : "My caption", "src" : "https://codepen.io/about/", "type" : "iframe"}' href="javascript:;" class="btn">
@@ -827,29 +822,29 @@ $.fancybox.defaults.animationEffect = "fade";
 </a>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/zPBEww?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/zPBEww?editors=1000)
 
 
 
 ## 7. API
 
-API提供了一系列的方法来控制fancyBox。这些方法帮助你扩展插件，整合到其他的web应用中。
+API 提供了一系列的方法来控制 fancyBox。这些方法帮助你扩展插件，整合到其他的 web 应用中。
 
 
 
 ### 7.1 核心方法
 
-核心方法影响、控制实例：
+操作实例的核心方法：
 
 ```js
-// 只关闭当前active状态或者所有的fancyBox实例
+// 只关闭当前 active 状态或者所有的 fancyBox 实例
 $.fancybox.close( true );
 
-// 打开fancyBox
+// 打开 fancyBox
 $.fancybox.open( items, opts, index );
 ```
 
-通过jQuery将相册中的元素变为jQuery对象或者包含纯对象的数组，进行更多操作如创建定义点击事件。
+通过 jQuery 将相册中的元素变为 jQuery 对象或者包含纯对象的数组，进行更多操作如创建定义点击事件。
 
 ```js
 var $links = $('.fancybox');
@@ -864,7 +859,7 @@ $links.on('click', function() {
 });
 ```
 
-手动创建一组对象，组内元素应该组训一下规则：
+手动创建一组对象时，组内元素应该遵循以下规则：
 
 ```js
 {
@@ -874,7 +869,7 @@ $links.on('click', function() {
 }
 ```
 
-下面是一个通过JavaScript打开相册的例子：
+下面是一个通过 JavaScrip t打开相册的例子：
 
 ```js
 $.fancybox.open([
@@ -895,9 +890,9 @@ $.fancybox.open([
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/WXxZMv?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/WXxZMv?editors=1010)
 
-fancyBox允许只传一个对象。打开行内元素的例子：
+fancyBox 允许只传一个对象。打开行内元素的例子：
 
 ```js
 $.fancybox.open({
@@ -915,15 +910,15 @@ $.fancybox.open({
 </div>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/mqEqgr?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/mqEqgr?editors=1010)
 
-如果你想展示一些html文档（例如一段信息），你只需要使用很简单的一句语法。fancyBox建议使用一个wrapper包裹你的内容。
+如果你想展示一些html文档（例如一段信息），你只需要使用很简单的一句语法。fancyBox 建议使用一个wrapper 包裹你的内容。
 
 ```js
 $.fancybox.open('<div class="message"><h2>Hello!</h2><p>You are awesome!</p></div>');
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/JOKOgP)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/JOKOgP)
 
 
 
@@ -937,7 +932,7 @@ var instance = $.fancybox.open(
 );
 ```
 
-从当前active的实例中获取信息：
+从当前 active 的实例中获取信息：
 
 ````js
 var instance = $.fancybox.getInstance();
@@ -980,28 +975,28 @@ instance.scaleToFit( duration );
 // 更新滑块的内容和位置
 instance.update();
 
-// Update slide position and scale content to fit
+// 更新侧边栏的位置， 缩放内容来适应
 instance.updateSlide( slide );
 
-// Update infobar values, navigation button states and reveal caption
+// 更新 infobar 的值， 导航按钮的状态， 和展示标题
 instance.updateControls( force );
 
-// Load custom content into the slide
+// 在侧边栏中加载自定义内容
 instance.setContent( slide, content );
 
-// Show loading icon inside the slide
+// 在侧边栏中加载loading效果
 instance.showLoading( slide );
 
-// Remove loading icon from the slide
+// 从侧边栏中去除loading效果
 instance.hideLoading( slide );
 
-// Try to find and focus on the first focusable element
+// 找到和把焦点放在第一个可以放置焦点的元素
 instance.focus();
 
-// Activates current instance, brings it to the front
+// 激活当前 active 的实例，显示在最前面
 instance.activate();
 
-// Close instance
+// 关闭实例
 instance.close();
 ```
 
@@ -1021,7 +1016,7 @@ $.fancybox.getInstance('jumpTo', 1);
 
 ### 7.3 事件
 
-fancyBox支持触发以下事件：
+fancyBox 支持触发以下事件：
 
 ```js
 beforeLoad   : 滑块的内容加载前
@@ -1038,7 +1033,7 @@ onActivate   : 实例active状态
 onDeactivate : 其他实例变为active状态
 ```
 
-事件可以作为一个对象的函数属性，该对象作为参数传入到fancyBox初始化方法中：
+事件可以作为一个对象的函数属性，该对象作为参数传入到 fancyBox 初始化方法中：
 
 ```js
 <script type="text/javascript">
@@ -1065,9 +1060,9 @@ onDeactivate : 其他实例变为active状态
 </script>
 ```
 
-每一个回调函数接收两个参数—当前的fancyBox实例和当前的相册对象（如果它们存在）。
+每一个回调函数接收两个参数 —— 当前的 fancyBox 实例和当前的相册对象（如果它们存在）。
 
-fancyBox也支持触发所有的实例事件。为了防止和其他的脚本产生干扰，这些事件命名为`.fb`结尾。这些事件函数接收3个参数—事件（event），当前的fancyBox实例和当前的相册对象。
+fancyBox也支持触发所有的实例事件。为了防止和其他的脚本产生干扰，这些事件命名为`.fb`结尾。这些事件函数接收3个参数—事件（event），当前的 fancyBox 实例和当前的相册对象。
 
 下面例子是绑定`afterShow`事件：
 
@@ -1089,7 +1084,7 @@ beforeClose : function( instance, current, e ) {
 
 ## 8. 模块
 
-fancyBox代码被分成几个扩展核心功能的文件（模块）。你可以通过去除不必要的模块来构建你自己的fancyBox版本。如果需要，每一个模块有自己的`.js`和`.css`文件。
+fancyBox 代码被分成几个扩展核心功能的文件（模块）。你可以通过去除不必要的模块来构建你自己的 fancyBox 版本。如果需要，每一个模块有自己的`.js`和`.css`文件。
 
 ```js
 // 自定义、添加新的媒体类型
@@ -1132,7 +1127,7 @@ $('[data-fancybox="images"]').fancybox({
 })
 ```
 
-If you would inspect fancyBox instance object, you would find that same keys ar captialized - these are references for each module object. Also, you would notice that fancyBox uses common naming convention to prefix jQuery objects with `$`.
+如果你查看了 fancyBox 的实例对象，你会发现一些key的值是大写的 —— 他们关联着其他模块的对象。当然，你也会发现 fancyBox 使用和 jQuery 一直的前缀 `$` 。
 
 下面例子为如何拿到缩略图栅格元素：
 
@@ -1166,7 +1161,7 @@ SlideShow.stop();
 SlideShow.toggle();
 ```
 
-如果你想禁止哈希模块，使用下面代码片段（引用JS之后）：
+如果你想禁止 hash 模块，使用下面代码片段（引用 JS 之后）：
 
 ```js
 $.fancybox.defaults.hash = false;
@@ -1188,7 +1183,7 @@ $.fancybox.defaults.hash = false;
 </nav>
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/xPOpZx?editors=1000)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/xPOpZx?editors=1000)
 
 上个例子中，脚本会测量滚动条的宽度，创建`compensate-for-scrollbar`样式并将宽度值复制到该样式的`margin-right`属性。因此，如果你的元素宽度设置为`width:100%`，你应该同时使用`left`和`right`定位，例如：
 
@@ -1221,7 +1216,7 @@ $( '[data-fancybox="images"]' ).fancybox({
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/jarYdo?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/jarYdo?editors=1010)
 
 在标题右边增加当前图片的序号和图片总数：
 
@@ -1236,7 +1231,7 @@ $( '[data-fancybox="images"]' ).fancybox({
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/EbyQMQ?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/EbyQMQ?editors=1010)
 
 在`caption`方法里面，`this`指向被点击的元素。例子为使用不同的标题：
 
@@ -1248,7 +1243,7 @@ $( '[data-fancybox]' ).fancybox({
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/EbyQzE?editors=1010)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/EbyQzE?editors=1010)
 
 
 
@@ -1278,13 +1273,13 @@ $( '[data-fancybox="images"]' ).fancybox({
 });
 ```
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/MOEXmJ)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/MOEXmJ)
 
 ### 4. 如何重置缩略图栅格的位置
 
-这里没有JS选项去改变缩略图栅格的位置，但是fancyBox允许你使用CSS来改变每个块元素的位置或者尺寸（例如：内容区域，标题或者缩略图栅格）。这是你很自由的改变弹框窗口的外观和样式。
+这里没有 JS 选项去改变缩略图栅格的位置，但是 fancyBox 允许你使用 CSS 来改变每个块元素的位置或者尺寸（例如：内容区域，标题或者缩略图栅格）。这使你很自由的改变弹框窗口的外观和样式。
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/RjRQzm)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/RjRQzm)
 
 
 
@@ -1292,7 +1287,7 @@ $( '[data-fancybox="images"]' ).fancybox({
 
 当你想内容可选择或者可点击，有两个选项：
 
-- 设置`touch:false`完全禁止touch操作
-- 添加`data-selectable="true"`属性到你的html元素
+- 设置`touch:false`完全禁止 touch 操作
+- 添加`data-selectable="true"`属性到你的 html 元素
 
-[在CodePen上查看例子](https://codepen.io/fancyapps/pen/OOXxLa)
+[在 CodePen 上查看例子](https://codepen.io/fancyapps/pen/OOXxLa)
